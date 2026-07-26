@@ -31,6 +31,12 @@ jobs:
       fail-fast: false
       matrix:
         project: [chromium, firefox]
+    # Ensure a matrix job's own failure doesn't stop its own artifacts/reporting steps.
+    continue-on-error: false
+    env:
+      # Keeps each matrix job's JSON/JUnit output file names unique so they can all be
+      # collected and merged into one CI Pipeline Dashboard in the report job below.
+      REPORT_SUFFIX: -${{ matrix.project }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -50,8 +56,69 @@ jobs:
           path: playwright-report/
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: ${{ failure() }}
+        if: ${{ !cancelled() }}
         with:
           name: test-results-${{ matrix.project }}
           path: test-results/
           retention-days: 30
+
+  report:
+    name: CI Pipeline Dashboard
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download all test-results artifacts (JSON/JUnit reports)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: test-results-*
+          path: test-results
+          merge-multiple: true
+
+      # Fetches the current-summary.json produced by the last successful run of this
+      # workflow on the same branch, so the dashboard can render a trend comparison.
+      - name: Download previous run summary for trend comparison
+        continue-on-error: true
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: ${{ github.workflow }}
+          branch: ${{ github.ref_name }}
+          name: ci-summary
+          path: test-results/previous
+          if_no_artifact_found: warn
+
+      - name: Stage previous summary
+        run: |
+          if [ -f test-results/previous/current-summary.json ]; then
+            cp test-results/previous/current-summary.json test-results/previous-summary.json
+          fi
+
+      - name: Generate CI Pipeline Dashboard
+        run: node scripts/generate-ci-report.js
+
+      - name: Upload summary for next run's trend comparison
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-summary
+          path: test-results/current-summary.json
+          retention-days: 90
+
+      - name: Fail workflow if quality gate did not pass
+        run: |
+          if grep -q "Deployment Blocked" "$GITHUB_STEP_SUMMARY"; then
+            echo "Quality gate failed - see dashboard above."
+            exit 1
+          fi
