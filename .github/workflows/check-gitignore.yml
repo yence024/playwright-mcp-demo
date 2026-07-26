@@ -1,0 +1,38 @@
+# Purpose: Prevent files matched by .gitignore (e.g. node_modules, test-results,
+# playwright-report, .env, .playwright-mcp/) from ever being pushed to origin.
+# Triggers: runs on every push and pull request targeting main/master, plus
+# manual dispatch for on-demand verification.
+name: Check .gitignore Compliance
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch: {}
+
+jobs:
+  verify-no-ignored-files:
+    name: Verify no ignored files are tracked
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fail if any .gitignore-matched file is tracked/pushed
+        run: |
+          set -euo pipefail
+          echo "Scanning for tracked files that match .gitignore rules..."
+          # List files that are tracked by git AND match .gitignore patterns.
+          IGNORED_TRACKED=$(git ls-files -ci --exclude-standard || true)
+
+          if [ -n "$IGNORED_TRACKED" ]; then
+            echo "::error::The following ignored files are tracked in git and must not be pushed:"
+            echo "$IGNORED_TRACKED"
+            exit 1
+          fi
+
+          echo "No ignored files are tracked. Push is clean."
