@@ -1,0 +1,262 @@
+{
+  "communities": {
+    "0": [
+      "scripts_generate_ci_report",
+      "scripts_generate_ci_report_aggregate",
+      "scripts_generate_ci_report_buildartifactlinks",
+      "scripts_generate_ci_report_buildbrowsercoverage",
+      "scripts_generate_ci_report_buildenvironment",
+      "scripts_generate_ci_report_buildfailedtests",
+      "scripts_generate_ci_report_buildperformance",
+      "scripts_generate_ci_report_buildpipelinesummary",
+      "scripts_generate_ci_report_buildqualitygate",
+      "scripts_generate_ci_report_buildtestexecutionsummary",
+      "scripts_generate_ci_report_buildtesttrends",
+      "scripts_generate_ci_report_current_summary_path",
+      "scripts_generate_ci_report_findresultfiles",
+      "scripts_generate_ci_report_formatduration",
+      "scripts_generate_ci_report_fs",
+      "scripts_generate_ci_report_main",
+      "scripts_generate_ci_report_path",
+      "scripts_generate_ci_report_previous_summary_path",
+      "scripts_generate_ci_report_progressbar",
+      "scripts_generate_ci_report_readjson",
+      "scripts_generate_ci_report_results_dir",
+      "scripts_generate_ci_report_statusemoji",
+      "scripts_generate_ci_report_walktests"
+    ],
+    "1": [
+      "ref_es2022",
+      "ref_node",
+      "ref_playwright_config_ts",
+      "ref_src_ts",
+      "ref_tests_ts",
+      "tsconfig",
+      "tsconfig_compileroptions",
+      "tsconfig_compileroptions_esmoduleinterop",
+      "tsconfig_compileroptions_forceconsistentcasinginfilenames",
+      "tsconfig_compileroptions_lib",
+      "tsconfig_compileroptions_module",
+      "tsconfig_compileroptions_moduleresolution",
+      "tsconfig_compileroptions_nofallthroughcasesinswitch",
+      "tsconfig_compileroptions_noimplicitreturns",
+      "tsconfig_compileroptions_nounusedlocals",
+      "tsconfig_compileroptions_nounusedparameters",
+      "tsconfig_compileroptions_resolvejsonmodule",
+      "tsconfig_compileroptions_skiplibcheck",
+      "tsconfig_compileroptions_strict",
+      "tsconfig_compileroptions_target",
+      "tsconfig_compileroptions_types",
+      "tsconfig_include"
+    ],
+    "2": [
+      "playwright_test",
+      "src_fixtures_pages_fixtures",
+      "src_fixtures_pages_fixtures_pagefixtures",
+      "src_pages_articlepage",
+      "src_pages_articlepage_articlepage",
+      "src_pages_articlepage_articlepage_authorlink",
+      "src_pages_articlepage_articlepage_constructor",
+      "src_pages_articlepage_articlepage_deletearticle",
+      "src_pages_articlepage_articlepage_expectarticledetails",
+      "src_pages_articlepage_articlepage_expectauthoractionstorightofusername",
+      "src_pages_articlepage_articlepage_expectauthoractionsvisible",
+      "src_pages_articlepage_articlepage_expectcommentssectionvisible",
+      "src_pages_components_headercomponent",
+      "src_pages_editorpage",
+      "src_pages_editorpage_articledata",
+      "src_pages_editorpage_editorpage",
+      "src_pages_editorpage_editorpage_constructor",
+      "src_pages_editorpage_editorpage_fillarticleform",
+      "src_pages_editorpage_editorpage_publisharticle",
+      "src_pages_homepage",
+      "src_pages_loginpage"
+    ],
+    "3": [
+      "dotenv",
+      "eslint",
+      "eslint_config_prettier",
+      "eslint_js",
+      "eslint_plugin_playwright",
+      "package_devdependencies",
+      "package_devdependencies_dotenv",
+      "package_devdependencies_eslint",
+      "package_devdependencies_eslint_config_prettier",
+      "package_devdependencies_eslint_js",
+      "package_devdependencies_eslint_plugin_playwright",
+      "package_devdependencies_playwright_test",
+      "package_devdependencies_prettier",
+      "package_devdependencies_types_node",
+      "package_devdependencies_typescript",
+      "package_devdependencies_typescript_eslint",
+      "prettier",
+      "types_node",
+      "typescript",
+      "typescript_eslint"
+    ],
+    "4": [
+      "package",
+      "package_author",
+      "package_description",
+      "package_keywords",
+      "package_license",
+      "package_main",
+      "package_name",
+      "package_scripts",
+      "package_scripts_format",
+      "package_scripts_format_check",
+      "package_scripts_lint",
+      "package_scripts_report",
+      "package_scripts_test",
+      "package_scripts_test_headed",
+      "package_scripts_test_ui",
+      "package_scripts_typecheck",
+      "package_version"
+    ],
+    "5": [
+      "src_data_users",
+      "src_data_users_testusers",
+      "src_fixtures_pages_fixtures_test",
+      "src_utils_articledata",
+      "src_utils_articledata_generatearticledata",
+      "src_utils_testdata",
+      "src_utils_testdata_invalidemails",
+      "src_utils_testdata_invalidpasswords",
+      "src_utils_testdata_longstring",
+      "src_utils_testdata_securitypayloads",
+      "tests_create_article_spec",
+      "tests_login_spec"
+    ],
+    "6": [
+      "src_pages_homepage_homepage",
+      "src_pages_homepage_homepage_constructor",
+      "src_pages_homepage_homepage_expectfirstarticletitle",
+      "src_pages_homepage_homepage_expectglobalfeedactive",
+      "src_pages_homepage_homepage_firstarticlelink",
+      "src_pages_homepage_homepage_firstarticlepreview",
+      "src_pages_homepage_homepage_goto",
+      "src_pages_homepage_homepage_openfirstarticle"
+    ],
+    "7": [
+      "src_pages_loginpage_loginpage",
+      "src_pages_loginpage_loginpage_constructor",
+      "src_pages_loginpage_loginpage_expecterrormessage",
+      "src_pages_loginpage_loginpage_expectsigninbuttondisabled",
+      "src_pages_loginpage_loginpage_fillemail",
+      "src_pages_loginpage_loginpage_fillpassword",
+      "src_pages_loginpage_loginpage_goto",
+      "src_pages_loginpage_loginpage_login"
+    ],
+    "8": [
+      "src_pages_components_headercomponent_headercomponent",
+      "src_pages_components_headercomponent_headercomponent_constructor",
+      "src_pages_components_headercomponent_headercomponent_expectuserloggedin",
+      "src_pages_components_headercomponent_headercomponent_gotohome",
+      "src_pages_components_headercomponent_headercomponent_gotonewarticle",
+      "src_pages_components_headercomponent_headercomponent_gotosignin",
+      "src_pages_components_headercomponent_headercomponent_usernamelink"
+    ],
+    "9": [
+      "eslint_config",
+      "eslint_config_eslint",
+      "eslint_config_playwright",
+      "eslint_config_prettierconfig",
+      "eslint_config_tseslint"
+    ],
+    "10": [
+      "prettierrc",
+      "prettierrc_printwidth",
+      "prettierrc_semi",
+      "prettierrc_singlequote",
+      "prettierrc_trailingcomma"
+    ],
+    "11": [
+      "playwright_config",
+      "playwright_config_environments",
+      "playwright_config_envname"
+    ]
+  },
+  "cohesion": {
+    "0": 0.16600790513833993,
+    "1": 0.09090909090909091,
+    "2": 0.15714285714285714,
+    "3": 0.1,
+    "4": 0.11764705882352941,
+    "5": 0.2878787878787879,
+    "6": 0.25,
+    "7": 0.25,
+    "8": 0.3333333333333333,
+    "9": 0.4,
+    "10": 0.4,
+    "11": 0.6666666666666666
+  },
+  "gods": [
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 15
+    },
+    {
+      "id": "scripts_generate_ci_report_main",
+      "label": "main()",
+      "degree": 13
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 9
+    },
+    {
+      "id": "playwright_test",
+      "label": "@playwright/test",
+      "degree": 9
+    },
+    {
+      "id": "src_pages_articlepage_articlepage",
+      "label": "ArticlePage",
+      "degree": 9
+    },
+    {
+      "id": "src_pages_homepage_homepage",
+      "label": "HomePage",
+      "degree": 9
+    },
+    {
+      "id": "src_pages_loginpage_loginpage",
+      "label": "LoginPage",
+      "degree": 9
+    },
+    {
+      "id": "src_pages_components_headercomponent_headercomponent",
+      "label": "HeaderComponent",
+      "degree": 8
+    },
+    {
+      "id": "src_pages_editorpage_editorpage",
+      "label": "EditorPage",
+      "degree": 5
+    },
+    {
+      "id": "scripts_generate_ci_report_formatduration",
+      "label": "formatDuration()",
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "types",
+      "target": "@playwright/test",
+      "source_files": [
+        "tsconfig.json",
+        "package.json"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "extends",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

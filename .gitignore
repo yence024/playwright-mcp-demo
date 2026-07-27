@@ -17,3 +17,7 @@ ci-report.md
 ci-report-local.md
 .env.example
 
+# Graphify local-only artifacts
+graphify-out/cost.json
+graphify-out/cache/
+
