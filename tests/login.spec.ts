@@ -392,13 +392,14 @@ test.describe('Login', () => {
         await loginPage.goto();
       });
 
-      const loginRequest = await test.step('Act - submit login and capture the login POST request', async () => {
-        const [request] = await Promise.all([
-          page.waitForRequest((req) => req.url().includes('/api/users/login') && req.method() === 'POST'),
-          loginPage.login(testUsers.existingUser.email.replace(/.*/, 'unused@example.com'), password),
-        ]);
-        return request;
-      });
+      const loginRequest =
+        await test.step('Act - submit login and capture the login POST request', async () => {
+          const [request] = await Promise.all([
+            page.waitForRequest((req) => req.url().includes('/api/users/login') && req.method() === 'POST'),
+            loginPage.login(testUsers.existingUser.email.replace(/.*/, 'unused@example.com'), password),
+          ]);
+          return request;
+        });
 
       await test.step('Assert - password appears only in the POST body, never in a URL', async () => {
         expect(urlsSeen.some((url) => url.includes(password))).toBe(false);
@@ -489,16 +490,17 @@ test.describe('Login', () => {
         await loginPage.goto();
       });
 
-      const { response, durationMs } = await test.step('Act - submit login and measure API response time', async () => {
-        const start = Date.now();
-        const [res] = await Promise.all([
-          page.waitForResponse(
-            (r) => r.url().includes('/api/users/login') && r.request().method() === 'POST'
-          ),
-          loginPage.login(testUsers.existingUser.email, testUsers.existingUser.password),
-        ]);
-        return { response: res, durationMs: Date.now() - start };
-      });
+      const { response, durationMs } =
+        await test.step('Act - submit login and measure API response time', async () => {
+          const start = Date.now();
+          const [res] = await Promise.all([
+            page.waitForResponse(
+              (r) => r.url().includes('/api/users/login') && r.request().method() === 'POST'
+            ),
+            loginPage.login(testUsers.existingUser.email, testUsers.existingUser.password),
+          ]);
+          return { response: res, durationMs: Date.now() - start };
+        });
 
       await test.step('Assert - response succeeds within the informational time budget', async () => {
         expect(response.status()).toBe(200);
