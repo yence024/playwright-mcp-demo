@@ -11,5 +11,9 @@ node_modules/
 # Environment
 .env
 .env.local
+
+# CI reporting
+ci-report.md
+ci-report-local.md
 .env.example
 
